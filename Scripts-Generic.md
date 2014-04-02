@@ -12,3 +12,7 @@ Compares 2 BAM files at the record level.  Checks stable elements of the header 
 
 ### monitor.pl
 Wraps any command and provides a report on memory and CPU time.  Captures the max memory totalled across all threads of a process at a time point, i.e. if 3 threads are using 3GB at the same time then this will report 9GB.  Many examples of tools to handle this failed to take this into account.
+
+Please be aware that all commands under this are also prefixed with:
+
+    numactl --interleave=all
