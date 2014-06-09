@@ -4,7 +4,7 @@ These scripts are only relevant for users who are members of the ICGC/TCGA PanCa
 Generates submission XML files required to submit data to the PanCancer GNOS instances.  Details of how to prepare your BAM/FASTQ data can be found on the [OICR-PanCancer Wiki](https://wiki.oicr.on.ca/display/PANCANCER/PANCANCER+Home) (requires login).
 
 ### xml_to_bas.pl
-Regenerates ```*.bas``` file from ```analysisFull.xml``` URI.
+Regenerates ```*.bas``` file from ```analysisFull.xml``` URI.  ```PCAP::Bam::Stats``` is able to parse this correctly regardless column ordering (which may be inconsistent).
 
 e.g.
 ```
