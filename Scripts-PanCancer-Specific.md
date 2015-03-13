@@ -1,5 +1,51 @@
 These scripts are only relevant for users who are members of the ICGC/TCGA PanCancer working groups.
 
+### gnos_pull.pl
+This tools allows you to selectively download either results or alignment data from the GNOS repositories (provided you have the relevant access keys).
+
+It uses the elastic search [json](http://pancancer.info/gnos_metadata/latest/) file ``donor_p*.jsonl.gz`` hosted on pancancer.info as a source of information.  You can override the default if you want to use a specific version during large scale pulls.
+
+The main utility of this tool is the ability to subset and filter what you are retrieving by setting filters in an ini file.  The [example](https://github.com/ICGC-TCGA-PanCancer/PCAP-core/blob/dev/examples/gnos_pull.ini) included in the codebase details all the available options and filters.  For example:
+
+    [COMPOSITE_FILTERS]
+    multi_tumour=1
+
+Results in retrieval of data for all donors that have multiple tumour files:
+
+    $ ./gnos_pull.pl -o $SCRATCH -c .../gnos_pull.ini -a CALLS -i
+    Retained donors: 21
+    Rejected donors: 2471
+    Project Distribution
+	    CMDI-UK:	16	(avg ? GB)
+	    EOPC-DE:	3	(avg ? GB)
+	    PACA-CA:	2	(avg ? GB)
+``NOTE: (avg ? GB as data not populated in jsonl at time of writing)``
+
+Alternatively setting the command line arg ``-a`` to ``ALIGNMENTS`` will give details regarding the BAM files:
+
+    $ ./gnos_pull.pl -o $SCRATCH -c .../gnos_pull.ini -a ALIGNMENTS -i
+    Retained donors: 54
+    Rejected donors: 2438
+    Project Distribution
+      CMDI-UK:	31	(avg 376 GB)
+      EOPC-DE:	8	(avg 679 GB)
+      LIRI-JP:	10	(avg 333 GB)
+      PACA-CA:	2	(avg 444 GB)
+      PRAD-UK:	3	(avg 756 GB)
+
+For data hosted in multiple GNOS repositories you can give the script a list of the repositories in descending transfer rate (at present this has to be constructed by hand using the appropriate transfer table on [pancancer.info](http://pancancer.info/transfers.html)):
+
+    [TRANSFER]
+    order=<<EOT
+    https://gtrepo-dkfz.annailabs.com/
+    https://gtrepo-ebi.annailabs.com/
+    https://gtrepo-etri.annailabs.com/
+    EOT
+
+Please see the command line help for the most current details of the command line options:
+
+    ./gnos_pull.pl -h
+
 ### bam_to_sra_sub.pl
 Generates submission XML files required to submit data to the PanCancer GNOS instances.  Details of how to prepare your BAM/FASTQ data can be found on the [OICR-PanCancer Wiki](https://wiki.oicr.on.ca/display/PANCANCER/PANCANCER+Home) (requires login).
 
