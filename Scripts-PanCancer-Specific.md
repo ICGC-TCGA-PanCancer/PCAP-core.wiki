@@ -10,7 +10,7 @@ The main utility of this tool is the ability to subset and filter what you are r
     [COMPOSITE_FILTERS]
     multi_tumour=1
 
-Results in retrieval of data for all donors that have multiple tumour files:
+Results in retrieval of variant calling data for all donors that have multiple tumour files:
 
     $ ./gnos_pull.pl -o $SCRATCH -c .../gnos_pull.ini -a CALLS -i
     Retained donors: 21
