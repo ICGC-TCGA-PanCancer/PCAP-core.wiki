@@ -46,6 +46,8 @@ Please see the command line help for the most current details of the command lin
 
     ./gnos_pull.pl -h
 
+NOTE: If GNOS hangs you will have to kill the process and restart the script, it will resume from the last completed dataset.
+
 ### bam_to_sra_sub.pl
 Generates submission XML files required to submit data to the PanCancer GNOS instances.  Details of how to prepare your BAM/FASTQ data can be found on the [OICR-PanCancer Wiki](https://wiki.oicr.on.ca/display/PANCANCER/PANCANCER+Home) (requires login).
 
