@@ -33,7 +33,7 @@ Now merge your results back into a per-sample dataset:
 
 ```
 mkdir `pwd`/raw_merged
-cd `pwd`/raw_merged
+cd `pwd`/raw_output
 ls -1 *.1.bed | cut -f 1 -d '.' | xargs -I {} bash -c 'cat {}.merged.*.bed | sort -k1,1 -k2,2n > ../raw_merged/{}.bed'
 ```
 
